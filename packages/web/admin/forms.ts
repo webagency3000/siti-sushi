@@ -42,3 +42,24 @@ export function rows(v: string): string[][] {
 export function list(v: string): string[] {
   return v.split(/[,\n]/).map((x) => x.trim()).filter(Boolean);
 }
+
+function tzOffsetMs(ts: number, tz: string): number {
+  const p = new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }).formatToParts(new Date(ts));
+  const g = (t: string) => Number(p.find((x) => x.type === t)?.value);
+  return Date.UTC(g("year"), g("month") - 1, g("day"), g("hour"), g("minute"), g("second")) - ts;
+}
+
+/** "2026-12-24T19:00" in the restaurant's zone → ISO timestamp. */
+export function zonedToISO(local: string, tz = "Europe/Rome"): string | null {
+  if (!local) return null;
+  const guess = Date.parse(`${local}:00Z`);
+  if (Number.isNaN(guess)) return null;
+  return new Date(guess - tzOffsetMs(guess - tzOffsetMs(guess, tz), tz)).toISOString();
+}
+
+/** ISO timestamp → "YYYY-MM-DDTHH:MM" in the restaurant's zone, for datetime-local inputs. */
+export function isoToZoned(iso: string | null, tz = "Europe/Rome"): string {
+  if (!iso) return "";
+  const ts = Date.parse(iso);
+  return new Date(ts + tzOffsetMs(ts, tz)).toISOString().slice(0, 16);
+}

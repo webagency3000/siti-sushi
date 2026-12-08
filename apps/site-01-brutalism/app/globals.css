@@ -1,0 +1,14 @@
+@import "tailwindcss";
+@source "../../../packages/web";
+
+@theme {
+  --color-ink: #090909;
+  --color-blood: #c51e28;
+  --color-concrete: #777777;
+  --color-ice: #f4f4f2;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--color-ice); color: var(--color-ink); }
+:focus-visible { outline: 3px solid var(--color-blood); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
