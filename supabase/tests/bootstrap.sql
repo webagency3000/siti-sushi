@@ -10,6 +10,6 @@ create or replace function auth.uid() returns uuid language sql stable as $$
 $$;
 grant usage on schema auth to anon, authenticated, service_role;
 grant usage on schema public to anon, authenticated, service_role;
-alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
-alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;
+-- come nei nuovi progetti Supabase: nessun privilegio automatico sulle tabelle
+
 alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;

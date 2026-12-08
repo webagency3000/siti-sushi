@@ -57,11 +57,18 @@ insert into promotions (name, scope, kind, value) values ('Promo pubblica', 'ord
 set local role anon;
 do $$ begin
   assert (select count(*) from products) = 7, 'demo visibili con show_demo_data';
-  assert (select count(*) from orders) = 0, 'anon non vede ordini';
-  assert (select count(*) from bookings) = 0, 'anon non vede prenotazioni';
-  assert (select count(*) from customers) = 0, 'anon non vede clienti';
   assert (select count(*) from promotions) = 1, 'anon non vede i codici sconto';
   assert (select count(*) from restaurant) = 1;
+end $$;
+-- anon non ha alcun privilegio sulle tabelle private (ordini, prenotazioni, clienti, staff, email).
+do $$ declare t text; begin
+  foreach t in array array['orders','order_items','bookings','customers','staff','email_log'] loop
+    begin
+      execute format('select count(*) from %I', t);
+      raise exception 'anon non deve leggere %', t;
+    exception when insufficient_privilege then null;
+    end;
+  end loop;
 end $$;
 do $$ begin
   perform create_booking('2027-01-20', '20:00', 2, 'X', 'Y', 'x@example.com', '123456');
@@ -70,7 +77,8 @@ exception when insufficient_privilege then null;
 end $$;
 do $$ begin
   update products set price_cents = 1;
-  assert (select count(*) from products where price_cents = 1) = 0, 'anon non modifica i prezzi';
+  raise exception 'anon non deve modificare i prezzi';
+exception when insufficient_privilege then null;
 end $$;
 reset role;
 
