@@ -38,7 +38,7 @@ export default async function Home() {
             {coords && <span className="hidden sm:inline">{coords}</span>}
           </div>
           <div className="relative z-10 col-span-12 self-center lg:col-span-8">
-            <RevealLines lines={["Raw.", "Pure.", <span key="o" className="text-blood">Obsessed.</span>]} className="display text-[clamp(4.2rem,15.5vw,15rem)]" delay={0.35} />
+            <RevealLines lines={["Raw.", "Pure.", <span key="o" className="text-blood">Obsessed.</span>]} className="display text-[clamp(2.8rem,12.5vw,15rem)] lg:text-[8.4vw] 2xl:text-[9vw]" delay={0.35} />
           </div>
           <div className="relative col-span-12 mt-8 lg:col-span-4 lg:mt-0 lg:self-stretch">
             <MaskReveal from="right" delay={0.6} className="h-full min-h-[320px]">

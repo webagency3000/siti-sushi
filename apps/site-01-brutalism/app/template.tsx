@@ -1,16 +1,15 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 
 /** Geometric page transition: a red slab sweeps across on every navigation. */
 export default function Template({ children }: { children: ReactNode }) {
-  const reduce = useReducedMotion();
   const admin = usePathname().startsWith("/admin");
   return (
     <>
-      {!reduce && !admin && (
+      {!admin && (
         <motion.div
           aria-hidden
           className="pointer-events-none fixed inset-0 z-[60] origin-top bg-blood"

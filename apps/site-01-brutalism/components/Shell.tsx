@@ -37,7 +37,7 @@ export async function Shell({ children }: { children: ReactNode }) {
           </div>
         </div>
       </header>
-      <main id="contenuto">{children}</main>
+      <main id="contenuto" className="overflow-x-clip">{children}</main>
       <footer className="bg-ink text-ice">
         <div className="mx-auto max-w-[1600px] px-4 pb-8 pt-20 md:px-8">
           <div className="display overflow-hidden whitespace-nowrap text-[18vw] text-ice/[0.07]" aria-hidden>{r.name}</div>

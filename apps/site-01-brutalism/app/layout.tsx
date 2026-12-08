@@ -4,6 +4,7 @@ import { CartProvider } from "@sushi/web/client/cart";
 import { ConsentProvider } from "@sushi/web/client/consent";
 import { getSiteData } from "@sushi/web/server/data";
 import { CookieBanner } from "@/components/CookieBanner";
+import { MotionRoot } from "@/components/MotionRoot";
 import "./fonts";
 import "./globals.css";
 
@@ -28,7 +29,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className="min-h-screen antialiased">
         <ConsentProvider>
           <CartProvider>
-            {children}
+            <MotionRoot>{children}</MotionRoot>
             <CookieBanner />
           </CartProvider>
         </ConsentProvider>
