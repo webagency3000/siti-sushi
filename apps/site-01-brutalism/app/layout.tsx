@@ -4,6 +4,7 @@ import { CartProvider } from "@sushi/web/client/cart";
 import { ConsentProvider } from "@sushi/web/client/consent";
 import { getSiteData } from "@sushi/web/server/data";
 import { CookieBanner } from "@/components/CookieBanner";
+import "./fonts";
 import "./globals.css";
 
 export const dynamic = "force-dynamic";

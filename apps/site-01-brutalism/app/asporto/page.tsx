@@ -12,10 +12,10 @@ export default async function TakeawayPage() {
   const products = visibleProducts(d).filter((p) => p.takeaway);
   return (
     <Shell>
-      <PageHead title="Asporto" intro={<>Ordina online e ritira al locale all'orario che scegli. <Link href="/carrello" className="underline">Vai al carrello</Link>.</>} />
-      {!d.settings.takeawayEnabled ? <p className="mx-auto max-w-6xl px-4">Gli ordini online sono momentaneamente sospesi.</p>
+      <PageHead index="Ritiro al locale" title="Asporto" intro={<>Ordina online e ritira al locale all'orario che scegli. <Link href="/carrello" className="underline">Vai al carrello</Link>.</>} />
+      {!d.settings.takeawayEnabled ? <p className="mx-auto max-w-[1600px] px-4 py-14 md:px-8">Gli ordini online sono momentaneamente sospesi.</p>
         : products.length ? <Catalog products={products} categories={d.categories} orderable badges={promoBadges(d)} />
-        : <p className="mx-auto max-w-6xl px-4 text-concrete">Il catalogo per l'asporto sarà disponibile a breve.</p>}
+        : <p className="label mx-auto max-w-[1600px] px-4 py-16 text-concrete md:px-8">Il catalogo per l'asporto sarà disponibile a breve.</p>}
     </Shell>
   );
 }

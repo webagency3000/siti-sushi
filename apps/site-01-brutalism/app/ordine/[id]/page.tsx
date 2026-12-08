@@ -25,7 +25,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
     <Shell>
       {(o.status !== "pending_payment" || pagato) && <ClearCart />}
       <PageHead title={`Ordine n. ${o.number}`} intro={<>Stato: <strong>{STATUS[o.status]}</strong>{o.payment_method === "online" && <> · Pagamento: <strong>{o.payment_status === "paid" ? "ricevuto" : "in verifica"}</strong></>}</>} />
-      <div className="mx-auto max-w-3xl px-4">
+      <div className="mx-auto max-w-3xl px-4 py-14 md:px-8">
         {paidJustNow && <p className="mb-4 border-2 border-ink p-3">Stiamo ricevendo la conferma del pagamento da Stripe: aggiorna la pagina tra qualche secondo.</p>}
         <p className="mb-6 text-lg">Ritiro <strong className="capitalize">{longDate(o.pickup_date)}</strong> alle <strong>{String(o.pickup_time).slice(0, 5)}</strong>.</p>
         <ul className="divide-y divide-concrete/40 border-y-2 border-ink">

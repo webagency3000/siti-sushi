@@ -17,8 +17,8 @@ export function CheckoutForm({ minDate, maxDate, payOnline, payAtPickup, fees }:
   const { slots, loading } = usePickupSlots(date);
 
   if (!cart.ready) return null;
-  if (!cart.lines.length) return <p className="mx-auto max-w-4xl px-4">Il carrello è vuoto. <Link href="/asporto" className="underline">Torna al menu</Link>.</p>;
-  if (!payOnline && !payAtPickup) return <p className="mx-auto max-w-4xl px-4">Al momento non è possibile ordinare online.</p>;
+  if (!cart.lines.length) return <p className="mx-auto max-w-[1600px] px-4 py-16 text-lg md:px-8">Il carrello è vuoto. <Link href="/asporto" className="underline">Torna al menu</Link>.</p>;
+  if (!payOnline && !payAtPickup) return <p className="mx-auto max-w-[1600px] px-4 py-16 text-lg md:px-8">Al momento non è possibile ordinare online.</p>;
 
   const feesCents = fees.reduce((a, f) => a + f.amountCents, 0);
 
@@ -45,62 +45,62 @@ export function CheckoutForm({ minDate, maxDate, payOnline, payAtPickup, fees }:
   }
 
   const err = (k: string) => fieldErrors[k] && <span className="text-sm font-bold text-blood">{fieldErrors[k]}</span>;
-  const input = "mt-1 block w-full border-2 border-ink bg-ice px-3 py-2";
+  const input = "field mt-2";
   return (
-    <form onSubmit={submit} className="mx-auto grid max-w-6xl gap-8 px-4 md:grid-cols-[1fr_360px]" noValidate>
+    <form onSubmit={submit} className="mx-auto grid max-w-[1600px] gap-12 px-4 py-14 md:px-8 lg:grid-cols-[1fr_420px]" noValidate>
       <div className="space-y-8">
         <fieldset>
-          <legend className="mb-3 text-2xl font-black uppercase">1. Ritiro</legend>
-          <label className="block font-bold">Giorno
+          <legend className="display mb-4 flex items-baseline gap-3 text-4xl"><span className="label text-blood">01</span>Ritiro</legend>
+          <label className="label block">Giorno
             <input type="date" min={minDate} max={maxDate} value={date} onChange={(e) => { setDate(e.target.value); setTime(null); }} className={input} />
           </label>
           <div className="mt-3" aria-live="polite">
-            <span className="font-bold">Orario</span>
+            <span className="label">Orario</span>
             {loading ? <p className="text-concrete">Carico gli orari…</p> : !slots.length ? <p className="text-blood">Nessun orario di ritiro disponibile in questo giorno.</p> : (
               <div className="mt-1 flex flex-wrap gap-2" role="radiogroup" aria-label="Orario di ritiro">
                 {slots.map((s) => (
                   <button type="button" key={s.time} role="radio" aria-checked={time === s.time} disabled={!s.available} onClick={() => setTime(s.time)}
-                    className={`border-2 px-3 py-2 font-bold ${time === s.time ? "border-blood bg-blood text-ice" : "border-ink"} disabled:border-concrete/40 disabled:text-concrete/60 disabled:line-through`}>{s.time}</button>
+                    className={`min-w-20 border-2 px-3 py-3 font-mono transition-colors ${time === s.time ? "border-blood bg-blood text-ice" : "border-ink hover:bg-ink hover:text-ice"} disabled:cursor-not-allowed disabled:border-concrete/30 disabled:bg-transparent disabled:text-concrete/50 disabled:line-through`}>{s.time}</button>
                 ))}
               </div>
             )}
           </div>
         </fieldset>
         <fieldset>
-          <legend className="mb-3 text-2xl font-black uppercase">2. I tuoi dati</legend>
+          <legend className="display mb-4 flex items-baseline gap-3 text-4xl"><span className="label text-blood">02</span>Chi</legend>
           <div className="grid gap-4 sm:grid-cols-2">
-            <label className="block font-bold">Nome <input name="firstName" required autoComplete="given-name" className={input} />{err("firstName")}</label>
-            <label className="block font-bold">Cognome <input name="lastName" required autoComplete="family-name" className={input} />{err("lastName")}</label>
-            <label className="block font-bold">Telefono <input name="phone" type="tel" required autoComplete="tel" className={input} />{err("phone")}</label>
-            <label className="block font-bold">Email <input name="email" type="email" required autoComplete="email" className={input} />{err("email")}</label>
+            <label className="label block">Nome <input name="firstName" required autoComplete="given-name" className={input} />{err("firstName")}</label>
+            <label className="label block">Cognome <input name="lastName" required autoComplete="family-name" className={input} />{err("lastName")}</label>
+            <label className="label block">Telefono <input name="phone" type="tel" required autoComplete="tel" className={input} />{err("phone")}</label>
+            <label className="label block">Email <input name="email" type="email" required autoComplete="email" className={input} />{err("email")}</label>
           </div>
-          <label className="mt-4 block font-bold">Note sull'ordine <textarea name="notes" rows={2} maxLength={500} className={input} /></label>
-          <label className="mt-4 block font-bold">Codice sconto <input name="promoCode" className={input} /></label>
+          <label className="label mt-4 block">Note sull'ordine <textarea name="notes" rows={2} maxLength={500} className={input} /></label>
+          <label className="label mt-4 block">Codice sconto <input name="promoCode" className={input} /></label>
           <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
         </fieldset>
         <fieldset>
-          <legend className="mb-3 text-2xl font-black uppercase">3. Pagamento</legend>
+          <legend className="display mb-4 flex items-baseline gap-3 text-4xl"><span className="label text-blood">03</span>Pagamento</legend>
           <div className="space-y-2">
-            {payAtPickup && <label className="flex items-center gap-2 font-bold"><input type="radio" name="method" checked={method === "on_pickup"} onChange={() => setMethod("on_pickup")} className="accent-blood" /> Al ritiro</label>}
-            {payOnline && <label className="flex items-center gap-2 font-bold"><input type="radio" name="method" checked={method === "online"} onChange={() => setMethod("online")} className="accent-blood" /> Online con carta (Stripe)</label>}
+            {payAtPickup && <label className="flex items-center gap-3 border-2 border-ink p-4 text-lg font-bold has-[:checked]:bg-ink has-[:checked]:text-ice"><input type="radio" name="method" checked={method === "on_pickup"} onChange={() => setMethod("on_pickup")} className="accent-blood" /> Al ritiro</label>}
+            {payOnline && <label className="flex items-center gap-3 border-2 border-ink p-4 text-lg font-bold has-[:checked]:bg-ink has-[:checked]:text-ice"><input type="radio" name="method" checked={method === "online"} onChange={() => setMethod("online")} className="accent-blood" /> Online con carta (Stripe)</label>}
           </div>
         </fieldset>
       </div>
-      <aside className="h-fit border-4 border-ink p-5 md:sticky md:top-20">
-        <h2 className="mb-3 text-xl font-black uppercase">Riepilogo</h2>
+      <aside className="h-fit bg-ink p-6 text-ice lg:sticky lg:top-24">
+        <h2 className="display mb-4 text-3xl">Riepilogo</h2>
         <ul className="space-y-1 text-sm">
           {cart.lines.map((l) => <li key={l.key} className="flex justify-between gap-2"><span>{l.quantity} × {l.name}</span><span>{formatEuro(l.unitCents * l.quantity)}</span></li>)}
           {fees.map((f) => <li key={f.name} className="flex justify-between"><span>{f.name}</span><span>{formatEuro(f.amountCents)}</span></li>)}
         </ul>
-        <div className="mt-3 flex justify-between border-t-2 border-ink pt-3 text-xl font-black"><span>Totale</span><span>{formatEuro(cart.subtotalCents + feesCents)}</span></div>
-        <p className="mt-1 text-xs text-concrete">Gli sconti vengono applicati alla conferma. Il totale definitivo è quello indicato nella conferma d'ordine.</p>
+        <div className="mt-3 flex justify-between border-t border-ice/30 pt-3 font-mono text-2xl"><span>Totale</span><span>{formatEuro(cart.subtotalCents + feesCents)}</span></div>
+        <p className="mt-2 text-xs text-ice/60">Gli sconti vengono applicati alla conferma. Il totale definitivo è quello indicato nella conferma d'ordine.</p>
         <label className="mt-4 flex items-start gap-2 text-sm">
           <input type="checkbox" name="privacy" required className="mt-1 h-4 w-4 accent-blood" />
-          <span>Ho letto l'<Link href="/privacy" className="underline" target="_blank">informativa privacy</Link>.</span>
+          <span>Ho letto l'<Link href="/privacy" className="underline" target="_blank">informativa privacy</Link> e acconsento al trattamento dei dati per gestire l'ordine.</span>
         </label>
         {err("privacyAccepted")}
         {error && <p role="alert" className="mt-3 border-2 border-blood p-3 text-sm font-bold text-blood">{error}</p>}
-        <button disabled={busy || !time} className="mt-4 w-full bg-blood px-6 py-4 text-lg font-black uppercase text-ice disabled:opacity-50">
+        <button disabled={busy || !time} className="btn btn-red mt-6 w-full justify-center text-lg disabled:opacity-40">
           {busy ? "Invio…" : method === "online" ? "Paga e conferma" : "Conferma ordine"}
         </button>
       </aside>

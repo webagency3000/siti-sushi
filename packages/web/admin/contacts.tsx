@@ -5,7 +5,7 @@ import { str, strOrNull } from "./forms";
 import { Button, Card, Field, Flash, Input, PageTitle, Textarea } from "./ui";
 
 const TEXT = ["name", "tagline", "cuisine", "address_line", "postal_code", "city", "province", "country"] as const;
-const OPTIONAL = ["phone", "whatsapp", "instagram", "facebook", "email", "legal_name", "vat_number"] as const;
+const OPTIONAL = ["phone", "whatsapp", "instagram", "facebook", "email", "legal_name", "vat_number", "hero_image_url", "about_image_url"] as const;
 
 async function saveRestaurant(fd: FormData) {
   "use server";
@@ -19,6 +19,15 @@ async function saveRestaurant(fd: FormData) {
     row.longitude = str(fd, "longitude") && Number.isFinite(lng) ? lng : null;
     if (!row.name) throw new Error("Il nome è obbligatorio.");
     const db = await userDb();
+    for (const k of ["hero_image_url", "about_image_url"] as const) {
+      const file = fd.get(`${k}_file`);
+      if (!(file instanceof File) || file.size === 0) continue;
+      if (!file.type.startsWith("image/") || file.size > 5 * 1024 * 1024) throw new Error("Immagine non valida (massimo 5 MB).");
+      const path = `sito/${k}-${Date.now()}.${file.name.split(".").pop()?.toLowerCase() ?? "jpg"}`;
+      const up = await db.storage.from("media").upload(path, file, { contentType: file.type });
+      if (up.error) throw new Error(`Caricamento immagine non riuscito: ${up.error.message}`);
+      row[k] = db.storage.from("media").getPublicUrl(path).data.publicUrl;
+    }
     check(await db.from("restaurant").update(row).eq("id", 1));
   });
 }
@@ -42,6 +51,18 @@ export default async function ContactsPage({ searchParams }: { searchParams: Pro
             <F k="tagline" label="Slogan breve" />
             <F k="cuisine" label="Tipo di cucina" />
             <div className="md:col-span-3"><Field label="Chi siamo" hint="Testo della pagina Chi siamo. Righe vuote separano i paragrafi."><Textarea name="about" rows={6} className="font-sans" defaultValue={r?.about ?? ""} /></Field></div>
+          </div>
+        </Card>
+        <Card title="Fotografie principali">
+          <div className="grid gap-3 md:grid-cols-2">
+            <div className="space-y-2">
+              <Field label="Foto grande della homepage" hint="Orizzontale, almeno 2000 px. Un primo piano del sushi."><Input type="file" name="hero_image_url_file" accept="image/*" /></Field>
+              <F k="hero_image_url" label="oppure URL" />
+            </div>
+            <div className="space-y-2">
+              <Field label="Foto della pagina Chi siamo"><Input type="file" name="about_image_url_file" accept="image/*" /></Field>
+              <F k="about_image_url" label="oppure URL" />
+            </div>
           </div>
         </Card>
         <Card title="Indirizzo e mappa">

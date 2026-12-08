@@ -14,11 +14,11 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
   const online = d.settings.payOnlineEnabled && !!stripe();
   return (
     <Shell>
-      <PageHead title="Checkout" />
-      {sp.annullato && <p className="mx-auto mb-6 max-w-4xl border-2 border-blood px-4 py-3 font-bold text-blood">Pagamento annullato: l'ordine non è stato confermato. Puoi riprovare.</p>}
+      <PageHead index="Asporto" title="Ordine" />
+      {sp.annullato && <p className="mx-4 mt-8 max-w-[1600px] border-2 border-blood px-4 py-3 font-bold text-blood md:mx-8">Pagamento annullato: l'ordine non è stato confermato. Puoi riprovare.</p>}
       {d.settings.takeawayEnabled ? (
         <CheckoutForm minDate={today} maxDate={addDays(today, d.settings.pickup.maxAdvanceDays)} payOnline={online} payAtPickup={d.settings.payAtPickupEnabled} fees={d.settings.ordering.fees} />
-      ) : <p className="mx-auto max-w-4xl px-4">Gli ordini online sono momentaneamente sospesi.</p>}
+      ) : <p className="mx-auto max-w-[1600px] px-4 py-14 md:px-8">Gli ordini online sono momentaneamente sospesi.</p>}
     </Shell>
   );
 }

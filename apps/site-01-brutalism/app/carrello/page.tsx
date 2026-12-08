@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Carrello", robots: { index: false } 
 export default function CartPage() {
   return (
     <Shell>
-      <PageHead title="Carrello" />
+      <PageHead index="Asporto" title="Carrello" />
       <CartView />
     </Shell>
   );

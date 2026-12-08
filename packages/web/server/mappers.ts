@@ -71,6 +71,7 @@ export interface Restaurant {
   latitude: number | null; longitude: number | null;
   phone: string | null; whatsapp: string | null; instagram: string | null; facebook: string | null; email: string | null;
   legalName: string | null; vatNumber: string | null;
+  heroImageUrl: string | null; aboutImageUrl: string | null;
 }
 
 export function mapRestaurant(r: Row): Restaurant {
@@ -79,6 +80,7 @@ export function mapRestaurant(r: Row): Restaurant {
     addressLine: r.address_line, postalCode: r.postal_code, city: r.city, province: r.province, country: r.country,
     latitude: r.latitude, longitude: r.longitude, phone: r.phone, whatsapp: r.whatsapp, instagram: r.instagram,
     facebook: r.facebook, email: r.email, legalName: r.legal_name, vatNumber: r.vat_number,
+    heroImageUrl: r.hero_image_url ?? null, aboutImageUrl: r.about_image_url ?? null,
   };
 }
 

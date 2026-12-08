@@ -15,23 +15,23 @@ export default async function ContactPage() {
   const mapsQuery = encodeURIComponent(`${r.name}, ${address}`);
   return (
     <Shell>
-      <PageHead title="Contatti" />
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 md:grid-cols-2">
+      <PageHead index="Dove e quando" title="Contatti" />
+      <div className="mx-auto grid max-w-[1600px] gap-12 px-4 py-14 md:grid-cols-2 md:px-8">
         <div className="space-y-6 text-lg">
           <div>
-            <h2 className="text-sm font-bold uppercase tracking-widest text-blood">Dove siamo</h2>
+            <h2 className="label mb-2 text-blood">Dove siamo</h2>
             <p>{address}</p>
             <a className="underline" href={`https://www.google.com/maps/search/?api=1&query=${mapsQuery}`} target="_blank" rel="noopener">Apri in Google Maps</a>
           </div>
           <div>
-            <h2 className="text-sm font-bold uppercase tracking-widest text-blood">Contatti</h2>
+            <h2 className="label mb-2 text-blood">Contatti</h2>
             {r.phone ? <p><a className="text-2xl font-black underline" href={`tel:${r.phone.replace(/\s/g, "")}`}>{r.phone}</a></p> : <p className="text-concrete">Telefono in arrivo.</p>}
             {r.whatsapp && <p><a className="underline" href={`https://wa.me/${r.whatsapp.replace(/\D/g, "")}`}>Scrivici su WhatsApp</a></p>}
             {r.instagram && <p><a className="underline" href={`https://instagram.com/${r.instagram.replace(/^@/, "")}`}>Instagram @{r.instagram.replace(/^@/, "")}</a></p>}
             {r.email && <p><a className="underline" href={`mailto:${r.email}`}>{r.email}</a></p>}
           </div>
           <div>
-            <h2 className="text-sm font-bold uppercase tracking-widest text-blood">Orari</h2>
+            <h2 className="label mb-2 text-blood">Orari</h2>
             <table className="w-full"><tbody>
               {DAYS.map((d) => {
                 const h = calendar.openingHours.filter((x) => x.weekday === d).sort((a, b) => a.opens.localeCompare(b.opens));
